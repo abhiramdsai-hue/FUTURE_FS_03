@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Vaibhogam Restaurant - Best Biryani in Visakhapatnam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #d4502a 0%, #b8441f 100%);
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #d4502a 0%, #b8441f 100%);
+            flex-direction: column;
+            list-style: none;
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .nav-menu li {
+            padding: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #d4502a 0%, #b8441f 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideUp 0.8s ease;
+        }
+
+        .cta-button {
+            background: #fff;
+            color: #d4502a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 2rem;
+            background: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #d4502a;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #d4502a;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #d4502a;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #d4502a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-category {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #d4502a;
+            transition: all 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(212, 80, 42, 0.1);
+        }
+
+        .menu-category h3 {
+            color: #d4502a;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #d4502a;
+            padding-bottom: 0.8rem;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            background: #fff5f0;
+            padding-left: 1.2rem;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .item-price {
+            color: #d4502a;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 80px 2rem;
+            background: #f9f9f9;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 80, 42, 0.15);
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: #d4502a;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: #d4502a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-section {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .map-image-bottom {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .map-button {
+            background: #d4502a;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .map-button:hover {
+            background: #b8441f;
+        }
+
+        /* Reserve a Table Section */
+        .reservation {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+        }
+
+        .reservation-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .reservation-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(212, 80, 42, 0.12);
+            border-top: 5px solid #d4502a;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #333;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: #fafafa;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #d4502a;
+            box-shadow: 0 0 0 3px rgba(212, 80, 42, 0.1);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #d4502a 0%, #b8441f 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 80, 42, 0.35);
+        }
+
+        .book-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #d4502a 0%, #b8441f 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav {
+                padding: 0.75rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                margin-top: 50px;
+                padding: 100px 1rem 60px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🍽️ Sri Vaibhogam</div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#about" onclick="closeMenu()">About</a></li>
+            <li><a href="#menu" onclick="closeMenu()">Menu</a></li>
+            <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>🍽️ Sri Vaibhogam Restaurant</h1>
+        <p>Authentic Andhra & North Indian Cuisine - Best Biryani in Visakhapatnam</p>
+        <button class="cta-button" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore
+            Menu</button>
+        <a href="#contact" class="cta-button secondary">Find Us</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Sri Vaibhogam Restaurant is a beloved local dining destination in Visakhapatnam, renowned for its
+                    authentic and flavorful biryanis, spicy starters, and affordable pricing.</p>
+                <p>We serve an exquisite mix of Andhra-style, North Indian, and Chinese dishes, making us the go-to spot
+                    for students, families, and food lovers across the city.</p>
+            </div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🔥</div>
+                    <div class="feature-text">
+                        <h4>Flavorful Dishes</h4>
+                        <p>Authentic recipes with perfect spice balance</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">
+                        <h4>Quick Service</h4>
+                        <p>Fast and efficient service without compromise</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-text">
+                        <h4>Affordable Pricing</h4>
+                        <p>Best value for money in the city</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🍽️</div>
+                    <div class="feature-text">
+                        <h4>Generous Portions</h4>
+                        <p>Hearty servings that satisfy your hunger</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="menu-container">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-grid">
+                <!-- Starters -->
+                <div class="menu-category">
+                    <h3>🥢 Starters</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Veg Spring Rolls</span>
+                            <span class="item-price">₹230</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Veg Fried Rice</span>
+                            <span class="item-price">₹230</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Egg Fried Rice</span>
+                            <span class="item-price">₹230</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Veg Soft Noodles</span>
+                            <span class="item-price">₹210</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Egg Soft Noodles</span>
+                            <span class="item-price">₹220</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Veg Curries -->
+                <div class="menu-category">
+                    <h3>🥬 Veg Curries</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Mix Veg Curry</span>
+                            <span class="item-price">₹270</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Kadai Veg</span>
+                            <span class="item-price">₹280</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Mushroom Masala</span>
+                            <span class="item-price">₹300</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Mushroom Cashew</span>
+                            <span class="item-price">₹300</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Paneer Tikka</span>
+                            <span class="item-price">₹280</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rice & Biryani -->
+                <div class="menu-category">
+                    <h3>🍚 Rice & Biryani</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Veg Biryani</span>
+                            <span class="item-price">₹260</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Mushroom Biryani</span>
+                            <span class="item-price">₹290</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Egg Biryani</span>
+                            <span class="item-price">₹290</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Non-Veg -->
+                <div class="menu-category">
+                    <h3>🍗 Non-Veg</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="item-name">Chicken Fried Rice</span>
+                            <span class="item-price">₹280</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="item-name">Chicken Soft Noodles</span>
+                            <span class="item-price">₹230</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="reviews-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Best biryani spot near Sagar Nagar! The taste and quality are unmatched. A
+                        must-visit for biryani lovers."</p>
+                    <p class="review-author">— Rahul Kumar</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐</div>
+                    <p class="review-text">"Thread chicken is a must try. Crispy, flavorful, and perfectly seasoned.
+                        Highly recommended!"</p>
+                    <p class="review-author">— Sneha Reddy</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Good quantity and value for money. Every dish is prepared with care and
+                        attention to quality."</p>
+                    <p class="review-author">— Arjun Varma</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐</div>
+                    <p class="review-text">"Perfect for casual dining with friends. Great ambiance, friendly staff, and
+                        delicious food!"</p>
+                    <p class="review-author">— Priya Sharma</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Loved the Afghani biryani and quick service! The team ensures your meal is
+                        served hot and fresh."</p>
+                    <p class="review-author">— Karthik Naidu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Find Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>Yendada / Sagar Nagar</p>
+                            <p>Visakhapatnam, Andhra Pradesh</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p><a href="tel:+919032742626" style="color: #d4502a; text-decoration: none;">+91 90327
+                                    42626</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h3>Operating Hours</h3>
+                            <p>11:30 AM – 11:00 PM</p>
+                            <p>Open 7 days a week</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="map-section">
+                        <img src="./map_image.png"
+                            alt="Sri Vaibhogam Restaurant Location Map" class="map-image" style="display: block;">
+                    </div>
+
+                    <button class="map-button" style="border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);"
+                        onclick="window.open('https://www.google.com/maps/place/SRI+VAIBHOGAM+RESTAURANT/@17.7790735,83.3571143,17z/data=!4m6!3m5!1s0x3a395bf24709b331:0x24af5b95cbd30423!8m2!3d17.7790735!4d83.3571143!16s%2Fg%2F11y4v7wg20?entry=ttu&g_ep=EgoyMDI2MDQwNy4wIKXMDSoASAFQAw%3D%3D', '_blank')">
+                        📍 Open in Google Maps
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Reserve a Table Section -->
+    <section id="reserve" class="reservation">
+        <div class="reservation-container">
+            <h2 class="section-title">Reserve a Table</h2>
+            <div class="reservation-form">
+                <div class="form-group">
+                    <label for="fullName">👤 Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">📞 Phone Number</label>
+                    <input type="tel" id="phoneNumber" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="numPeople">👥 Number of People</label>
+                    <input type="number" id="numPeople" placeholder="How many guests?" min="1" max="50" required>
+                </div>
+                <div class="form-group">
+                    <label for="resDate">📅 Date</label>
+                    <input type="date" id="resDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="resTime">⏰ Time</label>
+                    <input type="time" id="resTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequest">✏️ Special Request</label>
+                    <textarea id="specialRequest"
+                        placeholder="Any dietary preferences, special occasions, seating requests..."></textarea>
+                </div>
+                <button class="book-btn" onclick="handleBooking()">🍽️ Reserve My Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Sri Vaibhogam Restaurant. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Crafted with ❤️ for authentic flavors</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    closeMenu();
+                }
+            });
+        });
+
+        // Smooth scrolling for other buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== 'tel:+919032742626') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        function handleBooking() {
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const people = document.getElementById('numPeople').value.trim();
+            const date = document.getElementById('resDate').value;
+            const time = document.getElementById('resTime').value;
+
+            if (!name || !phone || !people || !date || !time) {
+                alert('Please fill in your Full Name, Phone Number, Number of People, Date, and Time.');
+                return;
+            }
+
+            alert(`✅ Thank you, ${name}! Your table for ${people} person(s) on ${date} at ${time} has been reserved. We will call you at ${phone} to confirm.`);
+
+            document.getElementById('fullName').value = '';
+            document.getElementById('phoneNumber').value = '';
+            document.getElementById('numPeople').value = '';
+            document.getElementById('resDate').value = '';
+            document.getElementById('resTime').value = '';
+            document.getElementById('specialRequest').value = '';
+        }
+    </script>
+</body>
+
+</html>
